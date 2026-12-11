@@ -1,4 +1,4 @@
-name: Publish review to GitHub Pages
+name: Redirect legacy FoodConnect links
 
 on:
   push:
@@ -22,19 +22,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '24'
-          package-manager-cache: false
-      - name: Configure Pages
-        id: pages
-        uses: actions/configure-pages@v5
-      - name: Run map and visitor regression tests
-        run: node --test tests/*.test.js
-      - name: Build review version
-        run: node scripts/build-github-pages.mjs
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Prepare redirects to FoodConnect
+        run: |
+          mkdir -p github-pages
+          cp foodconnect-redirect.html github-pages/index.html
+          cp foodconnect-redirect.html github-pages/terms.html
+          touch github-pages/.nojekyll
       - name: Upload review site
         uses: actions/upload-pages-artifact@v4
         with:
