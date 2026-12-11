@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>FoodConnect</title>
+  <script>
+    const destination = new URL('/food-connect-map/', window.location.origin);
+    if (window.location.pathname.endsWith('/terms.html')) destination.pathname += 'terms.html';
+    destination.search = window.location.search;
+    destination.hash = window.location.hash;
+    window.location.replace(destination);
+  </script>
+</head>
+<body>
+  <p><a href="/food-connect-map/">Open FoodConnect</a></p>
+  <p><a href="/food-connect-map/terms.html">Read the FoodConnect Terms</a></p>
+</body>
+</html>
